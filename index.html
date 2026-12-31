@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy 2027 | A Special Surprise</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center,
+    #251044, #090018 55%, #000 100%);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ffdc83;
+  text-shadow: 0 0 20px gold;
+}
+
+p {
+  line-height: 1.8;
+}
+
+button {
+  padding: 16px 30px;
+  border: 1px solid gold;
+  border-radius: 40px;
+  background: linear-gradient(45deg, gold, orange);
+  color: #160b00;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+#count {
+  display: none;
+  font-size: 110px;
+  color: gold;
+  text-shadow: 0 0 40px orange;
+}
+
+#final {
+  display: none;
+}
+
+.year {
+  font-size: clamp(70px, 18vw, 140px);
+  font-weight: bold;
+  color: gold;
+  text-shadow: 0 0 15px orange, 0 0 50px gold;
+  animation: reveal 2s ease, rotate 4s ease-in-out infinite alternate;
+}
+
+@keyframes reveal {
+  from {
+    transform: scale(3);
+    opacity: 0;
+    filter: blur(15px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: perspective(500px) rotateY(-15deg);
+  }
+  to {
+    transform: perspective(500px) rotateY(15deg);
+  }
+}
+
+.star {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.firework {
+  position: fixed;
+  font-size: 25px;
+  pointer-events: none;
+  animation: burst 2s ease-out forwards;
+}
+
+@keyframes burst {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.signature {
+  color: #ffdf8a;
+  text-shadow: 0 0 15px gold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING SCREEN -->
+
+<div class="screen" id="intro">
+
+  <h1>✦ A SPECIAL JOURNEY ✦</h1>
+
+  <p>
+    Some moments are unforgettable...<br>
+    Some beginnings are magical...
+  </p>
+
+  <h2>Are You Ready?</h2>
+
+  <button onclick="startJourney()">
+    ✨ START THE MAGIC
+  </button>
+
+</div>
+
+<!-- COUNTDOWN -->
+
+<div class="screen" id="count">
+  3
+</div>
+
+<!-- FINAL SURPRISE -->
+
+<div class="screen" id="final">
+
+  <h2>WELCOME TO A NEW BEGINNING</h2>
+
+  <div class="year">2027</div>
+
+  <h1>🎉 HAPPY NEW YEAR 🎉</h1>
+
+  <p>
+    May your dreams touch the sky.<br>
+    May happiness fill your life.<br>
+    May success follow your journey.<br>
+    May every day bring a new reason to smile.
+  </p>
+
+  <h2>✨ KEEP SHINING ✨</h2>
+
+  <h2 class="signature">
+    WITH BEST WISHES<br>
+    FROM DINESH ❤️
+  </h2>
+
+</div>
+
+<script>
+
+// CREATE FLOATING STARS
+
+function createStars() {
+
+  for (let i = 0; i < 70; i++) {
+
+    let star = document.createElement("div");
+
+    star.className = "star";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDuration = (3 + Math.random() * 5) + "s";
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    document.body.appendChild(star);
+
+  }
+
+}
+
+createStars();
+
+// START CINEMATIC COUNTDOWN
+
+function startJourney() {
+
+  document.getElementById("intro").style.display = "none";
+
+  let count = document.getElementById("count");
+
+  count.style.display = "flex";
+
+  let number = 3;
+
+  count.innerHTML = number;
+
+  let timer = setInterval(function() {
+
+    number--;
+
+    if (number > 0) {
+
+      count.innerHTML = number;
+
+    } else {
+
+      clearInterval(timer);
+
+      count.style.display = "none";
+
+      document.getElementById("final").style.display = "flex";
+
+      startFireworks();
+
+    }
+
+  }, 1000);
+
+}
+
+// FIREWORKS ANIMATION
+
+function startFireworks() {
+
+  let colours = ["gold", "cyan", "violet", "white", "orange"];
+
+  setInterval(function() {
+
+    for (let i = 0; i < 5; i++) {
+
+      let fire = document.createElement("div");
+
+      fire.className = "firework";
+      fire.innerHTML = "✦";
+
+      fire.style.left = Math.random() * 100 + "vw";
+      fire.style.top = Math.random() * 90 + "vh";
+
+      fire.style.color =
+        colours[Math.floor(Math.random() * colours.length)];
+
+      document.body.appendChild(fire);
+
+      setTimeout(function() {
+        fire.remove();
+      }, 2000);
+
+    }
+
+  }, 800);
+
+}
+
+</script>
+
+</body>
+</html>
